@@ -8,19 +8,11 @@ Every pull request runs `terraform fmt`, `init` and `validate` in GitHub Actions
 
 ## Architecture
 
-```text
-User
-  |
-  | HTTPS
-  v
-CloudFront
-  |
-  | Origin Access Control
-  v
-Private S3 Bucket
-  |
-  +-- index.html
-  +-- error.html
+```mermaid
+flowchart LR
+  visitor([Visitor]) -->|HTTPS| cdn[CloudFront]
+  cdn -->|Origin Access Control| bucket[(Private S3 bucket)]
+  bucket --- pages[index.html and error.html]
 ```
 
 The S3 bucket is intentionally **not public**. CloudFront is the only service permitted to retrieve site objects through Origin Access Control.
@@ -143,6 +135,6 @@ Versioning improves recoverability when objects are overwritten or removed accid
 
 ## Author
 
-**John Isemede**, DevOps Engineer
+**John Isemede**, Senior Associate DevOps Engineer
 
 [LinkedIn](https://www.linkedin.com/in/john-isemede-/) · [Portfolio](https://ohioze.github.io/DevOps/) · [GitHub](https://github.com/ohioze)
