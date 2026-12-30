@@ -2,116 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ohio's Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo page served from a private S3 bucket through CloudFront, built with Terraform.">
+  <title>Terraform static site on AWS</title>
   <style>
-    /* CSS for basic animation */
-    @keyframes slideIn {
-      0% { opacity: 0; transform: translateY(-50px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .animated {
-      animation: slideIn 1s ease-out;
-    }
-
-    /* Basic styles */
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
-    }
-
-    header {
-      background-color: #333;
-      color: #fff;
-      padding: 20px;
-      text-align: center;
-    }
-
-    section {
-      padding: 20px;
-      background-color: #fff; /* Set section background color */
-    }
-
-    .container {
-      max-width: 800px;
-      margin: auto;
-    }
-
-    h1, h2 {
-      text-align: center;
-      color: #333; /* Set heading color */
-    }
-
-    .project {
-      margin-bottom: 20px;
-      padding: 10px;
-      border: 1px solid #ccc;
-      background-color: #f9f9f9; /* Set project background color */
-    }
-
-    .review {
-      background-color: #f9f9f9;
-      padding: 20px;
-      border-radius: 5px;
-    }
-
-    /* Add animation for projects and reviews */
-    .project, .review {
-      animation: slideIn 1s ease-out;
-    }
-
-    /* Style for the profile image */
-    #profile-img {
-      display: block;
-      margin: 0 auto 20px; /* Add space below the image */
-      border-radius: 50%; /* Make the image round */
-      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3); /* Add shadow effect */
-    }
+    :root { color-scheme: light dark; --line: #8884; --accent: #16794a; }
+    @media (prefers-color-scheme: dark) { :root { --accent: #75f0a7; } }
+    body { font: 17px/1.6 system-ui, sans-serif; margin: 0 auto; max-width: 42rem; padding: 4rem 1.25rem; }
+    h1 { font-size: 2rem; line-height: 1.2; }
+    ol { padding: 0; list-style: none; }
+    li { border: 1px solid var(--line); border-radius: 10px; margin: .75rem 0; padding: .9rem 1.1rem; }
+    a { color: var(--accent); }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Ohio's Portfolio</h1>
-  </header>
-
-  <!-- Add the profile image -->
-  <img id="profile-img" src="https://myterraformprojectwebsite2025.s3.us-east-2.amazonaws.com/profile.png" alt="Profile Picture">
-
-  <section id="portfolio" class="animated">
-    <div class="container">
-      <h2>Portfolio</h2>
-      <p>Welcome to my portfolio website. Here you can find information about my projects and skills.</p>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <h2>Projects</h2>
-      <div class="project animated">
-        <h3>Project 1: Using Terraform and AWS Cloud to set up static website hosting fully automated in just 3 seconds.</h3>
-        <p>In this Realtime DevOps project we will be using Terraform and AWS Cloud to set up static website hosting fully automated in just 3 seconds.
-            This Terraform project will help beginners understand the concept and working of terraform with AWS and how you can create one click automated solution using Terraform in devops.</p>
-      </div>
-      <div class="project animated">
-        <h3>Project 2: Another Project</h3>
-        <p>Description of another project. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-      </div>
-      <!-- Add more projects as needed -->
-    </div>
-  </section>
-
-  <section id="review" class="animated">
-    <div class="container">
-      <h2>Reviews</h2>
-      <div class="review">
-        <h3>Client Testimonial</h3>
-        <p>"Ohio's work is exceptional. They delivered results beyond our expectations. Highly recommended!"</p>
-        <p>- John Doe, CEO of Example Company</p>
-      </div>
-    </div>
-  </section>
+  <main>
+    <h1>This page is served from a private S3 bucket.</h1>
+    <p>Terraform creates everything behind it. The bucket itself is closed to the public.</p>
+    <ol>
+      <li><strong>CloudFront</strong> answers your request over HTTPS.</li>
+      <li><strong>Origin Access Control</strong> signs CloudFront's request to S3.</li>
+      <li><strong>The bucket policy</strong> accepts only this one distribution.</li>
+    </ol>
+    <p>The code is on <a href="https://github.com/ohioze/MYS3BUCKETPROJECT">GitHub</a>. More of my work is on <a href="https://ohioze.github.io/DevOps/">my portfolio</a>.</p>
+  </main>
 </body>
 </html>
