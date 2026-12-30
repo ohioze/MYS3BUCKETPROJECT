@@ -1,8 +1,10 @@
 # Terraform AWS Static Site
 
-Production styled static website infrastructure on AWS using **Terraform, Amazon S3, and Amazon CloudFront**.
+Static website infrastructure on AWS using **Terraform, Amazon S3, and Amazon CloudFront**.
 
-This project started as a simple S3 website lab and has been modernized into a portfolio grade reference implementation focused on secure defaults, repeatable Infrastructure as Code, HTTPS delivery, and clear operational documentation.
+This project started as a simple S3 website lab and has been rebuilt with secure defaults, HTTPS delivery and automated checks.
+
+Every pull request runs `terraform fmt`, `init` and `validate` in GitHub Actions.
 
 ## Architecture
 
@@ -119,7 +121,6 @@ CloudFront caches content. After changing site files, a production implementatio
 
 A future iteration of this project will add:
 
-* GitHub Actions CI validation
 * Automated deployment workflow
 * CloudFront cache invalidation
 * Custom domain and ACM certificate
@@ -142,7 +143,6 @@ Versioning improves recoverability when objects are overwritten or removed accid
 
 ## Author
 
-**Ohioze Isemede**  
-Senior DevOps Engineer | SRE | Cloud Platform Engineering
+**John Isemede**, DevOps Engineer
 
-[LinkedIn](https://www.linkedin.com/in/john-isemede) · [GitHub](https://github.com/ohioze)
+[LinkedIn](https://www.linkedin.com/in/john-isemede-/) · [Portfolio](https://ohioze.github.io/DevOps/) · [GitHub](https://github.com/ohioze)
